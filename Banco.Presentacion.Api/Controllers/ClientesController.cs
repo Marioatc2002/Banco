@@ -14,7 +14,7 @@ namespace Banco.Presentacion.Api.Controllers
         [HttpPost]
         public async Task<IActionResult> AgregarAsync(ClienteDtoIn cliente)
         {
-           
+            ClienteDto clienteDto =  await _unitOfWork.Cliente.ObtenerAsync(cliente);
 
             return Created();
         }
